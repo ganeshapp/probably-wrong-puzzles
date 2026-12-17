@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "spaghetti",
+  "version": 1,
+  "title": "A knotty situation",
+  "subtitle": "Twenty strings enter. How many loops leave?",
+  "difficulty": "intermediate",
+  "minutes": 12,
+  "tags": [
+    "Connections",
+    "Strings"
+  ],
+  "question": [
+    "You have 20 separate strings, each with two loose ends. At each step, choose an unordered pair uniformly from all pairs of currently loose ends and tie them together.",
+    "Continue until no loose ends remain. Closed loops stay closed, and no string is ever cut.",
+    "What is the probability that all 20 strings end up in one single loop?"
+  ],
+  "answer": {
+    "value": 0.1994086534474405,
+    "expression": "\\frac{2^{38}(19!)^2}{39!}",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "After joining the ends of two different strings, could you treat the result as one longer string? What action would make a single final loop impossible?",
+    "Use conditional multiplication. With $m$ open chains remaining, fix one loose end and count the $2m-1$ possible partners. Exactly one partner closes its own chain."
+  ],
+  "solution": {
+    "intro": "The tangle can be reduced to a count of open chains.",
+    "steps": [
+      {
+        "title": "Ignore the shape of each chain",
+        "body": "Before any loop closes, tying ends from different chains merges them into one longer chain. Every open chain still has exactly two loose ends."
+      },
+      {
+        "title": "Avoid an early closure",
+        "body": "With $m>1$ open chains, choose one loose end. Of its $2m-1$ possible partners, exactly one is the other end of the same chain. Choosing it creates a loop that can never connect to the remaining chains."
+      },
+      {
+        "title": "Multiply the survival chances",
+        "body": "Starting with 20 chains, avoid closing a loop at every stage down to 2 chains. The last two loose ends then close the only remaining chain.",
+        "math": "P=\\prod_{m=2}^{20}\\frac{2m-2}{2m-1}=\\frac{2^{38}(19!)^2}{39!}\\approx0.19940865"
+      }
+    ],
+    "takeaway": "The useful invariant is two loose ends per open chain, regardless of how tangled it looks."
+  },
+  "misconceptions": [
+    {
+      "value": 0.05,
+      "tolerance": 1e-05,
+      "feedback": "There are not 20 equally likely final loop counts. Count the allowed next ties instead."
+    },
+    {
+      "value": 0.02564102564102564,
+      "tolerance": 1e-05,
+      "feedback": "That is the chance of closing a particular chain immediately. A single large loop requires avoiding early closures."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Pair the 40 ends uniformly, keep track of connected strings, and count a success only when one final loop contains every string."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Peter Winkler: Mathematical Puzzles, Great Expectation",
+      "url": "https://math.dartmouth.edu/news-resources/electronic/puzzlebook/book/ch14.pdf"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "return-to-origin",
+  "version": 1,
+  "title": "Stay above water",
+  "subtitle": "The walk ends where it began. Staying dry is another matter.",
+  "difficulty": "outrageous",
+  "minutes": 22,
+  "tags": [
+    "Paths",
+    "Counting"
+  ],
+  "question": [
+    "Write ten $+1$ steps and ten $-1$ steps on cards. Shuffle the 20 cards uniformly and follow them in order, starting at height 0.",
+    "The final height is always 0. Touching height 0 along the way is allowed.",
+    "What is the probability that your height never becomes negative?"
+  ],
+  "answer": {
+    "value": 0.09090909090909091,
+    "expression": "\\frac1{11}",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Instead of counting walks that stay above the line, take a walk that first reaches -1. What happens if you flip every step through that first visit?",
+    "Use the reflection principle. Map bad paths to unrestricted paths ending at a different height, then use binomial coefficients to count both families."
+  ],
+  "solution": {
+    "intro": "An excursion below zero can be transformed into a walk with a different endpoint.",
+    "steps": [
+      {
+        "title": "Count all balanced walks",
+        "body": "Choosing which ten of the twenty positions are up-steps gives $\\binom{20}{10}$ equally likely step sequences."
+      },
+      {
+        "title": "Reflect a bad beginning",
+        "body": "For any path that goes below zero, find its first visit to -1 and reverse the sign of every step up to that visit. This changes a prefix with one extra down-step into one with one extra up-step. The whole path now has 11 ups and 9 downs."
+      },
+      {
+        "title": "Check that the transformation reverses",
+        "body": "Every 11-up, 9-down path ends at height 2, so it must first reach height 1. Reflect its prefix through that first visit to recover exactly one bad balanced path. There are therefore $\\binom{20}{9}$ bad paths."
+      },
+      {
+        "title": "Subtract and simplify",
+        "body": "Remove the bad paths from all balanced paths.",
+        "math": "P=1-\\frac{\\binom{20}{9}}{\\binom{20}{10}}=1-\\frac{10}{11}=\\frac1{11}"
+      }
+    ],
+    "takeaway": "Change the endpoint of an unwanted path, and a restricted counting problem becomes an unrestricted one."
+  },
+  "misconceptions": [
+    {
+      "value": 0.5,
+      "tolerance": 1e-05,
+      "feedback": "Half the paths start upwards, but many of those later go below zero. The first step is only an audition."
+    },
+    {
+      "value": 0.05,
+      "tolerance": 1e-05,
+      "feedback": "The endpoint is fixed, so the 20 positions are not interchangeable candidates for a unique minimum."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Shuffle exactly ten up-steps and ten down-steps, trace the cumulative height, and succeed if every partial sum is nonnegative."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "University of Chicago: Catalan numbers and reflection exercises",
+      "url": "https://people.cs.uchicago.edu/~laci/16comb/ex.html"
+    }
+  ]
+}

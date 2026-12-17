@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "broken-stick",
+  "version": 1,
+  "title": "Snap decisions",
+  "subtitle": "Two random cuts. One surprisingly picky triangle.",
+  "difficulty": "intermediate",
+  "minutes": 8,
+  "tags": [
+    "Geometry",
+    "Continuous"
+  ],
+  "question": [
+    "Mark two points independently and uniformly on a stick of length 1. Cut at both marks, producing three pieces.",
+    "You may rearrange the pieces, but you may not bend them or cut them again.",
+    "What is the probability that the three lengths can form a nondegenerate triangle?"
+  ],
+  "answer": {
+    "value": 0.25,
+    "expression": "\\frac14",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "How long can the longest piece be if the other two pieces must reach around to meet?",
+    "Translate the triangle inequality into a condition on the longest piece. Then represent the two cut locations as a uniformly random point in a unit square."
+  ],
+  "solution": {
+    "intro": "Turn the geometry of three sides into the area of a region.",
+    "steps": [
+      {
+        "title": "Reduce three inequalities to one",
+        "body": "The pieces sum to 1. A triangle exists exactly when every piece is shorter than $1/2$: the longest side must be shorter than the other two combined."
+      },
+      {
+        "title": "Order the cuts",
+        "body": "Write the cut locations as $x<y$. The lengths are $x$, $y-x$, and $1-y$. The ordered cut pair is uniform over the triangle $0<x<y<1$, whose area is $1/2$."
+      },
+      {
+        "title": "Measure the good region",
+        "body": "The successful pairs satisfy $x<1/2$, $y>1/2$, and $y-x<1/2$. They form a triangle with vertices $(0,1/2)$, $(1/2,1/2)$, and $(1/2,1)$, with area $1/8$. Boundary cases have probability zero.",
+        "math": "P(\\text{triangle})=\\frac{1/8}{1/2}=\\frac14"
+      }
+    ],
+    "takeaway": "The random mechanism matters: breaking once and then cutting a chosen piece is a different experiment."
+  },
+  "misconceptions": [
+    {
+      "value": 0.5,
+      "tolerance": 1e-05,
+      "feedback": "Cuts on opposite sides of the midpoint are necessary, but the middle piece can still be too long."
+    },
+    {
+      "value": 0.3333333333333333,
+      "tolerance": 1e-05,
+      "feedback": "The three pieces do not give three equally likely cases. The randomness lives in the cut locations."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Choose two independent uniform cut points, calculate the three lengths, and check the triangle inequality."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "MIT BLOSSOMS: The Broken Stick Experiment",
+      "url": "https://web.mit.edu/blossoms/videos/lessons/broken_stick_experiment_triangles_random_numbers_and_probability/"
+    }
+  ]
+}

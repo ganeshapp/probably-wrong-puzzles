@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "last-seat",
+  "version": 1,
+  "title": "The last seat",
+  "subtitle": "One missing boarding pass. Ninety-nine nervous passengers.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tags": [
+    "People",
+    "Decisions"
+  ],
+  "question": [
+    "A plane has 100 seats and 100 passengers. Passenger 1 is assigned seat 1, passenger 2 seat 2, and so on. They board in numerical order.",
+    "The first passenger ignores their assignment and chooses uniformly among all 100 seats. Each later passenger takes their own seat if it is empty; otherwise, they choose uniformly among the empty seats.",
+    "What is the probability that passenger 100 gets seat 100?"
+  ],
+  "answer": {
+    "value": 0.5,
+    "expression": "\\frac12",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Imagine that seat 37 is still empty when passenger 100 boards. What would passenger 37 have done earlier?",
+    "Use symmetry. After the first passenger has boarded, compare how the remaining passengers treat seat 1 and seat 100."
+  ],
+  "solution": {
+    "intro": "The long chain of displaced passengers hides a two-seat contest.",
+    "steps": [
+      {
+        "title": "Eliminate the ordinary seats",
+        "body": "Any seat numbered 2 through 99 would be taken by its assigned passenger if it were still empty. None can survive unoccupied until the last passenger."
+      },
+      {
+        "title": "Find the equal contestants",
+        "body": "Only seat 1 or seat 100 can remain. Until one of those two seats is taken, every passenger who chooses randomly treats them identically. Nobody still waiting is assigned seat 1, and passenger 100 has not yet boarded."
+      },
+      {
+        "title": "Use the symmetry",
+        "body": "Exactly one of these two seats is left for the final passenger, and each is equally likely.",
+        "math": "P(\\text{seat 100 remains})=\\frac12"
+      }
+    ],
+    "takeaway": "A complicated sequence can depend on only a tiny part of its state."
+  },
+  "misconceptions": [
+    {
+      "value": 0.01,
+      "tolerance": 1e-05,
+      "feedback": "That counts the first passenger choosing one particular seat. Their choice can also set off a whole chain of seat stealing."
+    },
+    {
+      "value": 0.99,
+      "tolerance": 1e-05,
+      "feedback": "The first passenger is not the only person who can steal seat 100. The chaos has successors."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Board all 100 passengers under the stated rules. A trial succeeds if the last passenger sits in seat 100."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Blitzstein and Hwang: the airplane seating problem",
+      "url": "https://stat110.hsites.harvard.edu/sites/g/files/omnuum10111/files/stat110/files/selected_solutions_blitzstein_hwang_probability_01.pdf"
+    }
+  ]
+}

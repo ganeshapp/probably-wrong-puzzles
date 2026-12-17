@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "two-patterns",
+  "version": 1,
+  "title": "Heads, I win?",
+  "subtitle": "Two little patterns. One very misleading race.",
+  "difficulty": "easy",
+  "minutes": 5,
+  "tags": [
+    "Coins",
+    "Patterns"
+  ],
+  "question": [
+    "Toss one fair coin repeatedly, keeping the full sequence of results.",
+    "Stop as soon as the last two tosses are HH or HT. Pairs are consecutive and can overlap; H means heads and T means tails.",
+    "What is the probability that HH appears first?"
+  ],
+  "answer": {
+    "value": 0.5,
+    "expression": "\\frac12",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Can either pattern finish before the first head has appeared? Look at the single toss immediately after that first head.",
+    "Condition on the first head. Everything before it can be discarded, and the next independent fair toss decides the race."
+  ],
+  "solution": {
+    "intro": "The two patterns do not need two separate waiting-time calculations.",
+    "steps": [
+      {
+        "title": "Wait for the first head",
+        "body": "Any opening run of tails completes neither pattern. The first head starts both candidates at once. A first head eventually appears with probability 1."
+      },
+      {
+        "title": "Watch the next toss",
+        "body": "If the next toss is H, HH wins immediately. If it is T, HT wins immediately. There is no third possibility."
+      },
+      {
+        "title": "Keep only the deciding event",
+        "body": "The next toss is independent and fair.",
+        "math": "P(\\text{HH first})=P(\\text{next toss is H})=\\frac12"
+      }
+    ],
+    "takeaway": "Two patterns can have different expected waiting times when studied separately yet tie in a head-to-head race."
+  },
+  "misconceptions": [
+    {
+      "value": 0.25,
+      "tolerance": 1e-05,
+      "feedback": "HH has probability 1/4 in a specified pair of tosses. This experiment keeps waiting until one of two patterns appears."
+    },
+    {
+      "value": 0.3333333333333333,
+      "tolerance": 1e-05,
+      "feedback": "Comparing average waiting times does not give the probability of winning a race. Watch the toss after the first head."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Toss until HH or HT is first completed in the same stream. A trial succeeds when HH wins."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Charles Peskin: First Occurrences of Particular Pairs",
+      "url": "https://math.nyu.edu/~peskin/HHvsHT_v2.pdf"
+    }
+  ]
+}

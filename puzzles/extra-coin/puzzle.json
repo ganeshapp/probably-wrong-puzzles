@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "extra-coin",
+  "version": 1,
+  "title": "An unfair advantage?",
+  "subtitle": "Alice gets an extra coin. Surely that settles it.",
+  "difficulty": "easy",
+  "minutes": 6,
+  "tags": [
+    "Coins",
+    "Head-to-head"
+  ],
+  "question": [
+    "Alice tosses 11 fair coins. Bob tosses 10 fair coins. All 21 tosses are independent.",
+    "Alice wins only if she gets strictly more heads than Bob. A tie does not count as an Alice win.",
+    "What is the probability that Alice wins?"
+  ],
+  "answer": {
+    "value": 0.5,
+    "expression": "\\frac12",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Take one complete outcome and flip every head to a tail and every tail to a head. What happens to an Alice win? What happens to a tie?",
+    "Look for a bijection: pair every equally likely outcome with its head-tail complement. Write Alice's and Bob's new head counts in terms of their old ones."
+  ],
+  "solution": {
+    "intro": "Pair outcomes before trying to count them.",
+    "steps": [
+      {
+        "title": "Name the two counts",
+        "body": "Let Alice have $A$ heads and Bob have $B$. Flip all 21 results. Alice now has $11-A$ heads, while Bob has $10-B$."
+      },
+      {
+        "title": "See what the flip does",
+        "body": "Alice wins after the flip exactly when $11-A>10-B$. Since the counts are integers, this is equivalent to $A\\le B$: precisely the outcomes in which she did not win before."
+      },
+      {
+        "title": "Pair the outcomes",
+        "body": "Complementing is reversible and preserves probability. Each pair contains one Alice win and one non-win, including the original ties.",
+        "math": "P(A>B)=\\frac12"
+      }
+    ],
+    "takeaway": "A symmetry can pair winning outcomes with losing-or-tying outcomes, even when the players look unequal."
+  },
+  "misconceptions": [
+    {
+      "value": 0.5238095238095238,
+      "tolerance": 1e-05,
+      "feedback": "The fraction of coins Alice owns is not the probability she has more heads. The coins are withholding their vote on that argument."
+    },
+    {
+      "value": 0.75,
+      "tolerance": 1e-05,
+      "feedback": "One extra coin breaks some ties. It does not rescue every losing score."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Toss 11 coins for Alice and 10 for Bob. Count a success only when Alice has strictly more heads."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "CUNY Math Challenge: the extra-coin problem",
+      "url": "https://www.qc.cuny.edu/academics/cisdd/the-cuny-math-challenge/"
+    }
+  ]
+}

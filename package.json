@@ -1,0 +1,1 @@
+{"name":"probably-wrong-puzzles","private":true,"version":"1.0.0","type":"module","scripts":{"validate":"node scripts/validate.mjs","test":"node scripts/verify-simulations.mjs"}}

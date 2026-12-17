@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "circle-triangle",
+  "version": 1,
+  "title": "Catch the center",
+  "subtitle": "Three random points try to surround a very small target.",
+  "difficulty": "intermediate",
+  "minutes": 10,
+  "tags": [
+    "Geometry",
+    "Circles"
+  ],
+  "question": [
+    "Choose three points independently and uniformly on the circumference of a circle. Join them with straight line segments to make a triangle.",
+    "What is the probability that the center of the circle lies strictly inside the triangle?",
+    "Collinear points and a center exactly on an edge have probability zero."
+  ],
+  "answer": {
+    "value": 0.25,
+    "expression": "\\frac14",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "What does a triangle that misses the center look like from the center? Can all three vertices fit on one side of a diameter?",
+    "Count the complement. All three points lie in a semicircle exactly when the center is missed. Choose which point is the clockwise start of the containing semicircle, taking care not to double-count."
+  ],
+  "solution": {
+    "intro": "Counting the triangles directly is awkward. Count a special arc instead.",
+    "steps": [
+      {
+        "title": "Describe failure with a semicircle",
+        "body": "The center is outside exactly when the three points fit inside some open semicircle. Equivalently, there is a gap longer than half the circumference between consecutive points."
+      },
+      {
+        "title": "Choose a unique starting point",
+        "body": "For such a failure, exactly one selected point has both other points in the clockwise semicircle beginning there. It is the point immediately after the unique gap longer than a semicircle."
+      },
+      {
+        "title": "Add three disjoint events",
+        "body": "For any fixed selected point, each of the other two independently lands in its clockwise semicircle with probability $1/2$. There are three possible starting points.",
+        "math": "P(\\text{center inside})=1-3\\left(\\frac12\\right)^2=\\frac14"
+      }
+    ],
+    "takeaway": "A unique witness lets you add probabilities without double-counting."
+  },
+  "misconceptions": [
+    {
+      "value": 0.75,
+      "tolerance": 1e-05,
+      "feedback": "That is the chance of the complementary event: all three points fitting in some semicircle."
+    },
+    {
+      "value": 0.5,
+      "tolerance": 1e-05,
+      "feedback": "A circle has two halves, but the relevant dividing diameter is allowed to rotate with the three points."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Pick three independent angles, draw their triangle, and check whether its angular gaps are all smaller than a semicircle."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "University of Utah: 2015 senior contest, question 38",
+      "url": "https://www.math.utah.edu/high-school-program/state_math_contest_past_exams/2015_senior_exam_solutions.pdf"
+    }
+  ]
+}

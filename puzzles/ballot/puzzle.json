@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "ballot",
+  "version": 1,
+  "title": "Ahead of the count",
+  "subtitle": "Winning the election is easy. Leading every second is harder.",
+  "difficulty": "hard",
+  "minutes": 15,
+  "tags": [
+    "Sequences",
+    "Voting"
+  ],
+  "question": [
+    "Alice wins an election with 60 votes to Bob's 40. The 100 ballots are shuffled uniformly and then counted one at a time.",
+    "Alice must be strictly ahead after every ballot counted, including the first. A tie at any point is a failure.",
+    "What is the probability that she leads throughout?"
+  ],
+  "answer": {
+    "value": 0.2,
+    "expression": "\\frac15",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Draw Alice's lead as a path: an Alice ballot steps up, a Bob ballot steps down. Compare a path that starts up but later ties with one that starts down.",
+    "Use a reflection bijection. For a path starting up that first returns to a tie, swap A and B in the prefix ending at that first tie. What family of paths does this produce?"
+  ],
+  "solution": {
+    "intro": "A reflection pairs the bad starts with the spoiled good starts.",
+    "steps": [
+      {
+        "title": "Separate paths by their first vote",
+        "body": "A path beginning with Bob fails immediately. A path beginning with Alice is successful unless it later reaches a tie. Their initial probabilities are $40/100$ and $60/100$."
+      },
+      {
+        "title": "Pair the two kinds of failure",
+        "body": "For an Alice-first path that later ties, swap A and B through the first tie. That prefix contains equally many of each, so the final 60–40 total stays unchanged. The resulting path starts with Bob. Conversely, every Bob-first path must reach a tie before finishing 20 votes ahead, so the transformation reverses uniquely."
+      },
+      {
+        "title": "Subtract matched failures",
+        "body": "The fraction of Alice-first paths that eventually tie equals the fraction of Bob-first paths. Remove them from all Alice-first paths.",
+        "math": "P(\\text{always ahead})=\\frac{60}{100}-\\frac{40}{100}=\\frac15"
+      }
+    ],
+    "takeaway": "A bijection can make a difficult path count collapse to two first-step probabilities."
+  },
+  "misconceptions": [
+    {
+      "value": 0.6,
+      "tolerance": 1e-05,
+      "feedback": "That is the chance Alice leads after the first ballot. There are 99 more opportunities to ruin the streak."
+    },
+    {
+      "value": 0.3442622950819672,
+      "tolerance": 1e-05,
+      "feedback": "That value allows ties throughout the count. This election asks Alice to be strictly ahead."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Shuffle 60 Alice and 40 Bob ballots uniformly. Count a success only if Alice's running lead is positive after every ballot."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Marc Renault: The Ballot Problem",
+      "url": "https://webspace.ship.edu/msrenault/ballotproblem/"
+    }
+  ]
+}

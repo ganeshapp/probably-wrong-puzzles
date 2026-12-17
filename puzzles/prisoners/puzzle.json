@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "prisoners",
+  "version": 1,
+  "title": "Follow the number",
+  "subtitle": "One hundred people put their trust in a very strange plan.",
+  "difficulty": "hard",
+  "minutes": 20,
+  "tags": [
+    "Strategy",
+    "Permutations"
+  ],
+  "question": [
+    "Boxes labeled 1 through 100 contain one slip each, with the numbers 1 through 100 arranged in a uniformly random permutation. Each of 100 numbered prisoners may inspect at most 50 boxes.",
+    "Prisoner $i$ first opens box $i$. If the slip shows $j$ instead of $i$, they next open box $j$, and continue following the number they find. They stop when they find their own number or have opened 50 boxes.",
+    "The contents never change, boxes are closed again for the next prisoner, and prisoners cannot communicate during the searches. What is the probability that every prisoner finds their own number using this plan?"
+  ],
+  "answer": {
+    "value": 0.31182782068980475,
+    "expression": "1-\\sum_{k=51}^{100}\\frac1k",
+    "kind": "probability",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 0.0001
+  },
+  "hints": [
+    "Draw an arrow from each box label to the number inside it. What shapes must these arrows form? How do prisoners sharing one shape fare?",
+    "A permutation splits into cycles. Everyone succeeds exactly when no cycle exceeds 50. At most one such long cycle can exist; count the permutations with a cycle of a specified length $k>50$."
+  ],
+  "solution": {
+    "intro": "The players' successes are linked by the hidden cycles in the arrangement.",
+    "steps": [
+      {
+        "title": "Turn the boxes into a permutation",
+        "body": "Each label points to exactly one other label, and each label has exactly one incoming arrow. The arrows therefore form disjoint cycles. A prisoner finds their own slip on the final box of their cycle."
+      },
+      {
+        "title": "Express the group condition",
+        "body": "Everyone succeeds exactly when every cycle has length at most 50. Two cycles longer than 50 cannot fit among 100 boxes."
+      },
+      {
+        "title": "Count one long cycle",
+        "body": "For $k>50$, choose its $k$ labels, arrange them in one cycle in $(k-1)!$ ways, and permute the rest in $(100-k)!$ ways. There is no overcount because the long cycle is unique.",
+        "math": "P(\\text{a }k\\text{-cycle})=\\frac{\\binom{100}{k}(k-1)!(100-k)!}{100!}=\\frac1k"
+      },
+      {
+        "title": "Add the disjoint failures",
+        "body": "A cycle of length 51, 52, and so on through 100 gives mutually exclusive failure cases.",
+        "math": "P(\\text{all succeed})=1-\\sum_{k=51}^{100}\\frac1k\\approx0.31182782"
+      }
+    ],
+    "takeaway": "Coordinating outcomes can make collective success much more likely, even when each individual still has probability 1/2."
+  },
+  "misconceptions": [
+    {
+      "value": 7.888609052210118e-31,
+      "tolerance": 1e-12,
+      "feedback": "That multiplies individual chances as though the searches were independent. This strategy deliberately links their fates."
+    },
+    {
+      "value": 0.5,
+      "tolerance": 1e-05,
+      "feedback": "Each prisoner succeeds with probability 1/2, but the question asks whether all 100 succeed together."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Generate a uniform random permutation and perform the specified number-following searches. Count a success only if every search finishes within 50 openings."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Timothee Schoen: the 100 Prisoners Problem",
+      "url": "https://math.mit.edu/~apost/courses/18.204_2018/Timothee_Schoen_paper.pdf"
+    }
+  ]
+}

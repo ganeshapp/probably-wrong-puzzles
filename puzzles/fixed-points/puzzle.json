@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "fixed-points",
+  "version": 1,
+  "title": "One more number",
+  "subtitle": "Keep adding random fractions. A familiar stranger appears.",
+  "difficulty": "outrageous",
+  "minutes": 25,
+  "tags": [
+    "Continuous",
+    "Waiting time"
+  ],
+  "question": [
+    "Draw a real number uniformly from the interval $[0,1]$ and add it to a running total that starts at 0. Repeat with independent draws.",
+    "Stop the first time the total is greater than 1. Count the final draw as well.",
+    "What is the expected number of draws?"
+  ],
+  "answer": {
+    "value": 2.718281828459045,
+    "expression": "e",
+    "kind": "expectation",
+    "absoluteTolerance": 5e-05,
+    "relativeTolerance": 1e-05,
+    "unit": "draws"
+  },
+  "hints": [
+    "Ask how likely you are to need more than $n$ draws, instead of trying to find the exact stopping-time distribution. Picture the possible first two or three draws geometrically.",
+    "Use the tail-sum identity: $\\mathbb E[N]=\\sum_{n\\ge0}P(N>n)$. Interpret $N>n$ as a region of the unit $n$-cube where the coordinates sum to at most 1. Can you find the volume of this simplex?"
+  ],
+  "solution": {
+    "intro": "A waiting-time question becomes a sequence of geometric volumes.",
+    "steps": [
+      {
+        "title": "Count the trials you are still waiting for",
+        "body": "For a positive integer-valued count, $N$ equals the sum of the indicators of $N>0,N>1,N>2,\\ldots$. Taking expectations turns the mean into a sum of survival probabilities.",
+        "math": "\\mathbb E[N]=\\sum_{n=0}^{\\infty}P(N>n)"
+      },
+      {
+        "title": "Recognize a simplex",
+        "body": "After $n$ draws, you are still waiting exactly when $x_1+\\cdots+x_n\\le1$. This region has volume $1/n!$: change coordinates to cumulative sums $t_i=x_1+\\cdots+x_i$. This transformation preserves volume and gives $0\\le t_1\\le\\cdots\\le t_n\\le1$, one of the $n!$ equal ordering regions of a unit cube."
+      },
+      {
+        "title": "Add the surviving probabilities",
+        "body": "For $n=0$, the survival probability is 1, and for every other $n$ it is $1/n!$. Their sum is the defining exponential series.",
+        "math": "\\mathbb E[N]=1+1+\\frac1{2!}+\\frac1{3!}+\\cdots=e\\approx2.71828183"
+      }
+    ],
+    "takeaway": "The reciprocal of the average step size does not account for the final overshoot. The entire survival curve does."
+  },
+  "misconceptions": [
+    {
+      "value": 2,
+      "tolerance": 1e-05,
+      "feedback": "Each draw averages 1/2, but the final draw overshoots 1. Dividing the target by the mean step ignores that extra distance."
+    },
+    {
+      "value": 3,
+      "tolerance": 1e-05,
+      "feedback": "A reasonable guess from a few trials. The exact mean is hidden in the probabilities of needing a second, third, fourth, … draw."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Average draws",
+    "kind": "expectation",
+    "description": "Draw independent uniform numbers until their sum exceeds 1. Record the number of draws, then average across independent repetitions."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Luis Treviño: On the sum of random variables",
+      "url": "https://campus.lakeforest.edu/trevino/Spring2026/Math499/SumofRandomVariables.pdf"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "patterns-race",
+  "version": 1,
+  "title": "The waiting game",
+  "subtitle": "A six-letter word with a surprisingly long memory.",
+  "difficulty": "outrageous",
+  "minutes": 25,
+  "tags": [
+    "Coins",
+    "Waiting time"
+  ],
+  "question": [
+    "Toss a fair coin repeatedly until the consecutive pattern HTHHTH appears for the first time. H means heads and T means tails.",
+    "Check every new six-toss window, including overlapping windows. Count all tosses from the beginning, including the final six that complete the pattern.",
+    "What is the expected total number of tosses?"
+  ],
+  "answer": {
+    "value": 74,
+    "expression": "74",
+    "kind": "expectation",
+    "absoluteTolerance": 0.0001,
+    "relativeTolerance": 1e-06,
+    "unit": "tosses"
+  },
+  "hints": [
+    "If a near-match fails, must you start entirely from scratch? Look for an ending of HTHHTH that is also its beginning.",
+    "Try a fair-betting argument. Before every toss, a new player stakes 1 on the pattern, doubling their entire bankroll after each correct letter. At the first complete pattern, who still has money?"
+  ],
+  "solution": {
+    "intro": "A crowd of imaginary bettors turns overlapping windows into simple payouts.",
+    "steps": [
+      {
+        "title": "Start a new bettor before every toss",
+        "body": "Each newcomer stakes 1 on H, then bets the whole resulting bankroll on T, H, H, T, H in order. A wrong prediction wipes them out. Every bet is fair. Stop all betting when HTHHTH first appears."
+      },
+      {
+        "title": "Find the survivors at the stopping time",
+        "body": "One bettor has completed all six letters and holds $2^6$. Newer bettors can survive only if the suffix they have seen equals a prefix of HTHHTH. The nonempty matching lengths are 1 (H), 3 (HTH), and 6 (HTHHTH). Thus the total final bankroll is always $2^1+2^3+2^6$."
+      },
+      {
+        "title": "Balance expected stakes and payouts",
+        "body": "Exactly one unit entered per toss. Fair-game accounting therefore equates the expected number of entrants with the final bankroll. The stopping argument is valid here: success in disjoint six-toss blocks bounds the waiting time by six times a geometric variable, and surviving bankrolls are bounded.",
+        "math": "\\mathbb E[N]=2^1+2^3+2^6=74"
+      }
+    ],
+    "takeaway": "Equal-probability words can have different waiting times because their overlaps carry partial progress forward."
+  },
+  "misconceptions": [
+    {
+      "value": 64,
+      "tolerance": 1e-05,
+      "feedback": "A fixed six-toss window has probability 1/64, but neighboring windows share five tosses. Treating them as independent loses the overlap."
+    },
+    {
+      "value": 384,
+      "tolerance": 1e-05,
+      "feedback": "That is the mean wait if you inspect only disjoint blocks of six. Here every new toss creates a new candidate window."
+    },
+    {
+      "value": 126,
+      "tolerance": 1e-05,
+      "feedback": "That is the expected wait for six heads in a row. Our pattern has different self-overlaps."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Average tosses",
+    "kind": "expectation",
+    "description": "Toss until the first HTHHTH appears in the running sequence. Record the full waiting time and average it over independent trials."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "Levin and Peres: Markov Chains and Mixing Times, section 17.3.2",
+      "url": "https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf"
+    }
+  ]
+}

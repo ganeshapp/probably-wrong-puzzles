@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-17.1",
+  "puzzles": [
+    {
+      "id": "last-seat",
+      "title": "The last seat",
+      "subtitle": "One missing boarding pass. Ninety-nine nervous passengers.",
+      "difficulty": "easy",
+      "minutes": 5,
+      "tags": [
+        "People",
+        "Decisions"
+      ],
+      "path": "puzzles/last-seat/puzzle.json"
+    },
+    {
+      "id": "extra-coin",
+      "title": "An unfair advantage?",
+      "subtitle": "Alice gets an extra coin. Surely that settles it.",
+      "difficulty": "easy",
+      "minutes": 6,
+      "tags": [
+        "Coins",
+        "Head-to-head"
+      ],
+      "path": "puzzles/extra-coin/puzzle.json"
+    },
+    {
+      "id": "two-patterns",
+      "title": "Heads, I win?",
+      "subtitle": "Two little patterns. One very misleading race.",
+      "difficulty": "easy",
+      "minutes": 5,
+      "tags": [
+        "Coins",
+        "Patterns"
+      ],
+      "path": "puzzles/two-patterns/puzzle.json"
+    },
+    {
+      "id": "broken-stick",
+      "title": "Snap decisions",
+      "subtitle": "Two random cuts. One surprisingly picky triangle.",
+      "difficulty": "intermediate",
+      "minutes": 8,
+      "tags": [
+        "Geometry",
+        "Continuous"
+      ],
+      "path": "puzzles/broken-stick/puzzle.json"
+    },
+    {
+      "id": "circle-triangle",
+      "title": "Catch the center",
+      "subtitle": "Three random points try to surround a very small target.",
+      "difficulty": "intermediate",
+      "minutes": 10,
+      "tags": [
+        "Geometry",
+        "Circles"
+      ],
+      "path": "puzzles/circle-triangle/puzzle.json"
+    },
+    {
+      "id": "spaghetti",
+      "title": "A knotty situation",
+      "subtitle": "Twenty strings enter. How many loops leave?",
+      "difficulty": "intermediate",
+      "minutes": 12,
+      "tags": [
+        "Connections",
+        "Strings"
+      ],
+      "path": "puzzles/spaghetti/puzzle.json"
+    },
+    {
+      "id": "red-ant",
+      "title": "The red ant returns",
+      "subtitle": "Sixteen ants. Too many collisions. One place to be.",
+      "difficulty": "hard",
+      "minutes": 18,
+      "tags": [
+        "Motion",
+        "Circles"
+      ],
+      "path": "puzzles/red-ant/puzzle.json"
+    },
+    {
+      "id": "ballot",
+      "title": "Ahead of the count",
+      "subtitle": "Winning the election is easy. Leading every second is harder.",
+      "difficulty": "hard",
+      "minutes": 15,
+      "tags": [
+        "Sequences",
+        "Voting"
+      ],
+      "path": "puzzles/ballot/puzzle.json"
+    },
+    {
+      "id": "prisoners",
+      "title": "Follow the number",
+      "subtitle": "One hundred people put their trust in a very strange plan.",
+      "difficulty": "hard",
+      "minutes": 20,
+      "tags": [
+        "Strategy",
+        "Permutations"
+      ],
+      "path": "puzzles/prisoners/puzzle.json"
+    },
+    {
+      "id": "patterns-race",
+      "title": "The waiting game",
+      "subtitle": "A six-letter word with a surprisingly long memory.",
+      "difficulty": "outrageous",
+      "minutes": 25,
+      "tags": [
+        "Coins",
+        "Waiting time"
+      ],
+      "path": "puzzles/patterns-race/puzzle.json"
+    },
+    {
+      "id": "return-to-origin",
+      "title": "Stay above water",
+      "subtitle": "The walk ends where it began. Staying dry is another matter.",
+      "difficulty": "outrageous",
+      "minutes": 22,
+      "tags": [
+        "Paths",
+        "Counting"
+      ],
+      "path": "puzzles/return-to-origin/puzzle.json"
+    },
+    {
+      "id": "fixed-points",
+      "title": "One more number",
+      "subtitle": "Keep adding random fractions. A familiar stranger appears.",
+      "difficulty": "outrageous",
+      "minutes": 25,
+      "tags": [
+        "Continuous",
+        "Waiting time"
+      ],
+      "path": "puzzles/fixed-points/puzzle.json"
+    }
+  ]
+}

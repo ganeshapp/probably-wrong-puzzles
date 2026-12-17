@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "red-ant",
+  "version": 1,
+  "title": "The red ant returns",
+  "subtitle": "Sixteen ants. Too many collisions. One place to be.",
+  "difficulty": "hard",
+  "minutes": 18,
+  "tags": [
+    "Motion",
+    "Circles"
+  ],
+  "question": [
+    "Sixteen ants are placed independently and uniformly around a circular track of circumference 100 cm. One ant is red. Each ant independently chooses clockwise or counterclockwise with equal probability.",
+    "All ants move at 1 cm/s. When two meet, both instantly reverse direction without losing time. The ants are points; simultaneous multiple collisions have probability zero.",
+    "After exactly 100 seconds, what is the probability that the red ant is at its own starting position?"
+  ],
+  "answer": {
+    "value": 0.1964111328125,
+    "expression": "\\frac{\\binom{16}{8}+2}{2^{16}}",
+    "kind": "probability",
+    "absoluteTolerance": 2e-05,
+    "relativeTolerance": 0
+  },
+  "hints": [
+    "At a collision, compare two ants reversing direction with two identical walkers passing straight through. What extra information must you keep to follow the red ant?",
+    "The passing-through picture preserves the occupied positions but swaps identities. Use the preserved circular order and count the net crossings of a fixed gate; the final identity shift is a multiple of 16 exactly when the red ant returns."
+  ],
+  "solution": {
+    "intro": "Erase the collisions, but keep careful track of who is who.",
+    "steps": [
+      {
+        "title": "Replace bounces with passing walkers",
+        "body": "Imagine ghost walkers that pass through each other. Swap their identity labels whenever two meet. The labeled motion then exactly matches bouncing ants."
+      },
+      {
+        "title": "Look after one lap of time",
+        "body": "Each ghost walker has traveled one complete lap, so the occupied set of positions is exactly the starting set. Real ants cannot pass each other, so their circular order is preserved. Their identities can only be shifted cyclically among those positions."
+      },
+      {
+        "title": "Measure the cyclic shift",
+        "body": "If $K$ walkers started clockwise, a fixed gate sees net clockwise crossings $K-(16-K)=2K-16$. This is the cyclic identity shift modulo 16. Distinct starting positions mean the red ant returns precisely when that shift is zero modulo 16."
+      },
+      {
+        "title": "Include all three cases",
+        "body": "The possible values are $K=0,8,16$. The all-clockwise and all-counterclockwise configurations also return: every ant simply completes a lap.",
+        "math": "P=\\frac{\\binom{16}{8}+2}{2^{16}}=\\frac{1609}{8192}\\approx0.19641113"
+      }
+    ],
+    "takeaway": "The random starting positions disappear from the calculation. Identity, order, and net crossings are enough."
+  },
+  "misconceptions": [
+    {
+      "value": 0.196380615234375,
+      "tolerance": 3e-06,
+      "feedback": "You found the balanced-direction case. Also check the two configurations where no collision ever happens."
+    },
+    {
+      "value": 0.0625,
+      "tolerance": 1e-05,
+      "feedback": "The final label shift is not uniform over all 16 positions. Initial directions determine its distribution."
+    }
+  ],
+  "simulation": {
+    "module": "simulation.js",
+    "metric": "Success rate",
+    "kind": "probability",
+    "description": "Place ants at random positions, move them through actual direction-reversing collisions for 100 seconds, and check the red ant's final position."
+  },
+  "diagram": "diagram.svg",
+  "sources": [
+    {
+      "title": "3Blue1Brown: the red-ant puzzle",
+      "url": "https://www.youtube.com/shorts/FRxrnyYaNuc"
+    }
+  ]
+}
